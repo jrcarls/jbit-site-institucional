@@ -1,8 +1,11 @@
 ---
 import { site } from '../../config/site';
+import { realSocialLinks } from '../../utils/social';
 
 const year = new Date().getFullYear();
 const { legal } = site;
+const social = realSocialLinks(site.social);
+const location = [legal.city, legal.region].filter(Boolean).join(', ');
 ---
 
 <footer class="footer">
@@ -10,18 +13,22 @@ const { legal } = site;
     <div>
       <p>© {year} {site.name}. Todos os direitos reservados.</p>
       <p class="legal">
-        {[legal.company, legal.document, legal.address].filter(Boolean).join(' · ')}
+        {[legal.company, legal.cnpj && `CNPJ ${legal.cnpj}`, location].filter(Boolean).join(' · ')}
       </p>
     </div>
-    <ul class="social" aria-label="Redes sociais">
-      {
-        site.social.map((s) => (
-          <li>
-            <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
-          </li>
-        ))
-      }
-    </ul>
+    {
+      social.length > 0 && (
+        <ul class="social" aria-label="Redes sociais">
+          {social.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener noreferrer">
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
   </div>
 </footer>
 

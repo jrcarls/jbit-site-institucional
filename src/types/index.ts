@@ -20,6 +20,8 @@ export interface SiteConfig {
   url: string;
   locale: string;
   email: string;
+  /** Telefone no formato internacional, ex.: '+55 71 99151-6655'. */
+  phone?: string;
   whatsapp?: string;
   /**
    * Endpoint opcional para o formulário de orçamento (ex.: Formspree).
@@ -30,7 +32,13 @@ export interface SiteConfig {
   announcement?: { text: string; highlight?: string };
   nav: NavLink[];
   social: SocialLink[];
-  legal: { company: string; document?: string; address?: string };
+  legal: {
+    company: string;
+    cnpj?: string;
+    city?: string;
+    /** Sigla do estado, ex.: 'SP'. */
+    region?: string;
+  };
 }
 
 export interface Stat {

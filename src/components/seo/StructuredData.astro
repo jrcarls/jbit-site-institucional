@@ -1,0 +1,60 @@
+---
+/**
+ * Dados estruturados (JSON-LD) para o Google: empresa, site e perguntas
+ * frequentes. Tudo é derivado de src/config e src/data.
+ */
+import { site } from '../../config/site';
+import { faq } from '../../data/faq';
+import { services } from '../../data/services';
+import { realSocialLinks } from '../../utils/social';
+
+const url = new URL('/', site.url).href;
+const orgId = `${url}#empresa`;
+const sameAs = realSocialLinks(site.social).map((s) => s.href);
+
+const organization = {
+  '@type': 'ProfessionalService',
+  '@id': orgId,
+  name: site.name,
+  legalName: site.legal.company,
+  ...(site.legal.cnpj && { taxID: site.legal.cnpj }),
+  description: site.description,
+  url,
+  logo: new URL('/icon-512.png', site.url).href,
+  image: new URL('/og-image.png', site.url).href,
+  email: site.email,
+  ...(site.phone && { telephone: site.phone }),
+  address: {
+    '@type': 'PostalAddress',
+    ...(site.legal.city && { addressLocality: site.legal.city }),
+    ...(site.legal.region && { addressRegion: site.legal.region }),
+    addressCountry: 'BR',
+  },
+  areaServed: 'BR',
+  knowsAbout: services.map((s) => s.title),
+  ...(sameAs.length > 0 && { sameAs }),
+};
+
+const website = {
+  '@type': 'WebSite',
+  '@id': `${url}#site`,
+  url,
+  name: site.name,
+  inLanguage: site.locale,
+  publisher: { '@id': orgId },
+};
+
+const faqPage = {
+  '@type': 'FAQPage',
+  '@id': `${url}#duvidas`,
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
+
+const graph = { '@context': 'https://schema.org', '@graph': [organization, website, faqPage] };
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(graph)} />

@@ -13,6 +13,7 @@ export const site: SiteConfig = {
   url: 'https://jbit.dev.br',
   locale: 'pt-BR',
   email: 'contato@jbit.dev.br',
+  phone: '+55 71 99151-6655',
   whatsapp: 'https://wa.me/5571991516655',
   // Ex.: 'https://formspree.io/f/xxxxxxx'. Deixe vazio para usar o e-mail.
   formEndpoint: undefined,
@@ -31,7 +32,8 @@ export const site: SiteConfig = {
   ],
   legal: {
     company: 'Jbit Desenvolvimento de Software LTDA',
-    document: 'CNPJ 68.758.411/0001-84',
-    address: 'São Paulo, SP',
+    cnpj: '68.758.411/0001-84',
+    city: 'São Paulo',
+    region: 'SP',
   },
 };
