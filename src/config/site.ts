@@ -14,7 +14,8 @@ export const site: SiteConfig = {
   locale: 'pt-BR',
   email: 'contato@jbit.dev.br',
   phone: '+55 71 99151-6655',
-  whatsapp: 'https://wa.me/5571991516655',
+  // Ex.: 'https://wa.me/5571999999999'. Deixe undefined para ocultar o botão.
+  whatsapp: undefined,
   // Ex.: 'https://formspree.io/f/xxxxxxx'. Deixe vazio para usar o e-mail.
   formEndpoint: undefined,
   // Faixa de aviso no topo. Ex.: { text: 'Agenda aberta para', highlight: '2027' }
