@@ -1,6 +1,7 @@
 ---
 import { aboutFacts, aboutParagraphs } from '../../data/about';
 import { differentials, reasons } from '../../data/highlights';
+import { technologies } from '../../data/technologies';
 import { site } from '../../config/site';
 import { accentVar } from '../../utils/colors';
 import Card from '../ui/Card.astro';
@@ -57,6 +58,13 @@ import Heading from '../ui/Heading.astro';
         ))
       }
     </div>
+
+    <div class="tech">
+      <h3 class="tech__title" id="tech-title">Tecnologias que usamos</h3>
+      <ul class="tech__list" aria-labelledby="tech-title">
+        {technologies.map((t) => <li>{t}</li>)}
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -75,6 +83,29 @@ import Heading from '../ui/Heading.astro';
     margin: 0 0 14px;
     color: var(--px-muted);
     font-size: 15px;
+  }
+  .tech {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 22px;
+    margin-top: 28px;
+  }
+  .tech__title {
+    margin: 0;
+    font: 600 14px var(--px-font-pixel);
+    color: var(--px-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .tech__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font: bold 13px var(--px-font-body);
   }
   dl {
     display: grid;

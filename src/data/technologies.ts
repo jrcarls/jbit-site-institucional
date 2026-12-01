@@ -1,4 +1,4 @@
-/** Tecnologias exibidas na faixa "Trabalhamos com" do hero. */
+/** Tecnologias exibidas em "Tecnologias que usamos", na seção Quem somos. */
 export const technologies: string[] = [
   'Laravel',
   'PHP',
@@ -7,5 +7,4 @@ export const technologies: string[] = [
   'Astro',
   'Python',
   'PostgreSQL',
-  'Agentes de IA',
 ];

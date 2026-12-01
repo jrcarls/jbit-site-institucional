@@ -1,6 +1,6 @@
 ---
 import { stats } from '../../data/stats';
-import { technologies } from '../../data/technologies';
+import { values } from '../../data/values';
 import { accentVar } from '../../utils/colors';
 import Badge from '../ui/Badge.astro';
 import Button from '../ui/Button.astro';
@@ -24,10 +24,10 @@ import { terminal } from '../../data/terminal';
           <Button variant="primary" href="#orcamento">Quero um orçamento</Button>
           <Button href="#servicos">Ver serviços</Button>
         </div>
-        <div class="tech">
-          <span class="tech__label" id="tech-label">Trabalhamos com</span>
-          <ul class="tech__list" aria-labelledby="tech-label">
-            {technologies.map((t) => <li>{t}</li>)}
+        <div class="values">
+          <span class="values__label" id="values-label">Nosso jeito</span>
+          <ul class="values__list" aria-labelledby="values-label">
+            {values.map((v) => <li>{v}</li>)}
           </ul>
         </div>
       </div>
@@ -78,20 +78,20 @@ import { terminal } from '../../data/terminal';
     gap: 12px;
     margin-top: 26px;
   }
-  .tech {
+  .values {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 10px 22px;
     margin-top: 26px;
   }
-  .tech__label {
+  .values__label {
     font: 600 14px var(--px-font-pixel);
     color: var(--px-muted);
     text-transform: uppercase;
     letter-spacing: 0.06em;
   }
-  .tech__list {
+  .values__list {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 18px;
