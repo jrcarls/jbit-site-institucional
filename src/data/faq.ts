@@ -6,7 +6,7 @@ export const faq: FaqItem[] = [
   {
     question: 'O aplicativo é nativo?',
     answer:
-      'Nossos apps usam tecnologia web com Ionic: um único código gera o app para iOS e Android, publicado normalmente na App Store e no Google Play, com acesso a câmera, GPS e notificações. Isso deixa o desenvolvimento mais rápido e a manutenção mais barata. Para jogos pesados ou recursos muito específicos do aparelho, avisamos já no diagnóstico.',
+      'Nossos apps são feitos com Laravel e NativePHP: um único código gera o app para iOS e Android, instalado no celular e publicado normalmente na App Store e no Google Play. Isso deixa o desenvolvimento mais rápido e a manutenção mais barata. Os recursos do aparelho de que o seu projeto precisa são avaliados já no diagnóstico, e avisamos se outra tecnologia for mais indicada, como no caso de jogos pesados.',
   },
   {
     question: 'Como funciona o trabalho com IA?',

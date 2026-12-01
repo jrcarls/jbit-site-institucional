@@ -17,7 +17,7 @@ export const services: Service[] = [
     tag: '03 · Mobile',
     title: 'Aplicativos',
     description:
-      'Apps com tecnologia web (Ionic): um só código para iOS, Android e navegador, com entrega mais rápida.',
+      'Apps com Laravel e NativePHP: um só código para iOS e Android, com entrega mais rápida.',
     items: ['App para clientes', 'App interno', 'Publicação na App Store e Google Play'],
   },
   {
