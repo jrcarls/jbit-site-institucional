@@ -80,6 +80,26 @@ import SectionIntro from '../ui/SectionIntro.astro';
         </label>
         <!-- Anti-spam: campo invisível que pessoas não preenchem -->
         <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p class="privacy">
+          Usamos seus dados para responder ao seu contato e preparar a proposta.
+          {
+            site.formEndpoint && (
+              <>
+                {' '}O envio é feito pelo{' '}
+                <a
+                  href="https://formspree.io/legal/privacy-policy/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Formspree
+                </a>
+                , que pode armazenar os dados fora do Brasil.
+              </>
+            )
+          }
+          {' '}Para acessar, corrigir ou excluir seus dados, escreva para
+          {' '}<a href={`mailto:${site.email}?subject=Privacidade`}>{site.email}</a>.
+        </p>
         <div class="actions">
           <p class="status" data-form-status role="status" aria-live="polite"></p>
           <Button variant="primary" type="submit">Enviar ▶</Button>
@@ -184,6 +204,15 @@ import SectionIntro from '../ui/SectionIntro.astro';
     width: 1px;
     height: 1px;
     opacity: 0;
+  }
+  .privacy {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--px-muted);
+  }
+  .privacy a {
+    color: var(--px-accent);
   }
   .actions {
     display: flex;

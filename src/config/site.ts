@@ -18,7 +18,7 @@ export const site: SiteConfig = {
   // Ex.: 'https://wa.me/5571999999999'. Deixe undefined para ocultar o botão.
   whatsapp: undefined,
   // Ex.: 'https://formspree.io/f/xxxxxxx'. Deixe vazio para usar o e-mail.
-  formEndpoint: undefined,
+  formEndpoint: 'https://formspree.io/f/xbgonoeb',
   // Faixa de aviso no topo. Ex.: { text: 'Agenda aberta para', highlight: '2027' }
   announcement: undefined,
   nav: [
