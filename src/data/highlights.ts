@@ -3,7 +3,7 @@ import type { Highlight } from '../types';
 /** "Por que a Jbit": lista da seção Quem somos. */
 export const reasons: Highlight[] = [
   { title: 'Entregas toda semana', description: 'Você acompanha o produto evoluindo, sem esperar meses por uma versão.', color: 'accent' },
-  { title: 'Fala direto com quem desenvolve', description: 'Sem intermediários, sem telefone sem fio.', color: 'pink' },
+  { title: 'Comunicação clara do início ao fim', description: 'Você sabe o que está sendo feito, o que vem a seguir e o que já foi entregue.', color: 'pink' },
   { title: 'Código é seu', description: 'Repositório, servidores e domínio ficam no seu nome desde o primeiro dia.', color: 'orange' },
   { title: 'Suporte depois do lançamento', description: 'Monitoramos, corrigimos e evoluímos o que foi entregue.', color: 'sky' },
 ];
