@@ -24,6 +24,6 @@ export const services: Service[] = [
     tag: '04 · IA',
     title: 'Automação e IA',
     description: 'Tarefas repetitivas viram processos automáticos.',
-    items: ['Chatbots de atendimento', 'Automação de processos', 'Análise de dados'],
+    items: ['Chatbots de atendimento', 'Automação de processos', 'Integração com LLMs'],
   },
 ];
