@@ -52,7 +52,7 @@ export function initQuoteForms(): void {
         });
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
-        setStatus(status, 'Recebemos sua mensagem! Respondemos em até 24 horas úteis.', 'ok');
+        setStatus(status, 'Recebemos sua mensagem! Respondemos em até 1 dia útil.', 'ok');
       } catch {
         setStatus(status, `Não deu para enviar agora. Escreva para ${email}.`, 'error');
       } finally {
