@@ -13,7 +13,8 @@ export const site: SiteConfig = {
   url: 'https://jbit.dev.br',
   locale: 'pt-BR',
   email: 'contato@jbit.dev.br',
-  phone: '+55 71 99151-6655',
+  // Telefone nos dados para o Google. Deixe undefined para não divulgar.
+  phone: undefined,
   // Ex.: 'https://wa.me/5571999999999'. Deixe undefined para ocultar o botão.
   whatsapp: undefined,
   // Ex.: 'https://formspree.io/f/xxxxxxx'. Deixe vazio para usar o e-mail.
