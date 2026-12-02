@@ -5,6 +5,7 @@ import { accentVar } from '../../utils/colors';
 import Badge from '../ui/Badge.astro';
 import Button from '../ui/Button.astro';
 import Heading from '../ui/Heading.astro';
+import PlayIcon from '../ui/PlayIcon.astro';
 import CodeWindow from '../ui/CodeWindow.astro';
 import { terminal } from '../../data/terminal';
 ---
@@ -13,7 +14,7 @@ import { terminal } from '../../data/terminal';
   <div class="wrap">
     <div class="hero__head">
       <div>
-        <Badge variant="success" class="kicker">▶ Software sob medida para o seu negócio</Badge>
+        <Badge variant="success" class="kicker"><PlayIcon />Software sob medida para o seu negócio</Badge>
         <Heading level={1}>Sua ideia <em>no ar</em>. Seu negócio <em class="orange">decolando</em>.</Heading>
         <p class="lead">
           Somos uma <strong>software house</strong> que cria sites, sistemas, aplicativos e automações

@@ -1,0 +1,29 @@
+---
+/**
+ * Seta "play" em pixel art (SVG). Substitui o caractere ▶, que alguns celulares
+ * mostram como emoji. Usa a cor do texto em volta (currentColor).
+ */
+type Props = {
+  class?: string;
+};
+
+const { class: className } = Astro.props;
+---
+
+<svg
+  class:list={['play-icon', className]}
+  viewBox="0 0 4 7"
+  aria-hidden="true"
+  focusable="false"
+  shape-rendering="crispEdges"
+>
+  <path fill="currentColor" d="M0 0h1v7H0zM1 1h1v5H1zM2 2h1v3H2zM3 3h1v1H3z"></path>
+</svg>
+
+<style>
+  .play-icon {
+    flex: none;
+    width: auto;
+    height: 0.75em;
+  }
+</style>

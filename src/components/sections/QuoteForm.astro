@@ -4,6 +4,7 @@ import { budgetRanges, includedInAll, projectTypes } from '../../data/quote';
 import Button from '../ui/Button.astro';
 import Card from '../ui/Card.astro';
 import Heading from '../ui/Heading.astro';
+import PlayIcon from '../ui/PlayIcon.astro';
 import SectionIntro from '../ui/SectionIntro.astro';
 ---
 
@@ -102,7 +103,7 @@ import SectionIntro from '../ui/SectionIntro.astro';
         </p>
         <div class="actions">
           <p class="status" data-form-status role="status" aria-live="polite"></p>
-          <Button variant="primary" type="submit">Enviar ▶</Button>
+          <Button variant="primary" type="submit">Enviar<PlayIcon /></Button>
         </div>
       </form>
     </Card>
