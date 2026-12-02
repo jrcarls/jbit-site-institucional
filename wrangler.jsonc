@@ -1,0 +1,11 @@
+{
+  // Publicação no Cloudflare Workers: o site é estático e sai da pasta gerada por `npm run build`.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jbit-site-institucional",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist"
+  },
+  // Necessário para `npx wrangler preview` (builds de branches que não são de produção).
+  "previews": {}
+}
