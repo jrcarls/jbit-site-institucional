@@ -1,7 +1,7 @@
 # Jbit: site institucional
 
-Site em [Astro](https://astro.build) com visual pixel art (inspirado no design system do habblaude.com):
-dark-first com tema claro, cantos "em degrau" via `box-shadow`, sombras duras, Pixelify Sans nos títulos e Verdana no texto.
+Site em [Astro](https://astro.build). Marca em laranja, roxo profundo e lilás, com Schibsted Grotesk em todo o
+texto. O "bit" é o quadrado: pingos do logo, etapas do processo e marcadores de lista. Tem tema claro e escuro.
 
 ## Comandos
 
@@ -20,14 +20,14 @@ src/
 ├── types/index.ts          # Tipos/contratos do conteúdo
 ├── styles/
 │   ├── tokens.css          # Design tokens (cores, fontes, medidas, temas claro/escuro)
-│   └── global.css          # Reset, utilitários (.wrap, .section, .grid-4) e moldura .px-frame
-├── utils/                  # Helpers puros (cores de destaque, gerador de pixel art)
+│   └── global.css          # Reset, utilitários (.wrap, .section, .split, .grid-4) e faixas de cor (.band*)
+├── utils/                  # Helpers puros (links sociais)
 ├── scripts/theme.ts        # Lógica do botão de tema
 ├── components/
-│   ├── ui/                 # Primitivas reutilizáveis: Button, Badge, Card, CodeWindow, Heading, Logo...
+│   ├── ui/                 # Primitivas reutilizáveis: Button, Heading, Logo, ThemeToggle
 │   ├── layout/             # Header, Footer, AnnouncementBar
 │   ├── sections/           # Uma seção da página por arquivo (Hero, Services, Faq...)
-│   └── illustrations/      # Pixel art em SVG gerado por código (logo)
+│   └── illustrations/      # Formas do topo (animadas em scripts/heroShapes.ts com GSAP)
 ├── layouts/BaseLayout.astro# <head>, SEO, fontes, tema
 └── pages/index.astro       # Monta a página compondo as seções
 ```
@@ -35,7 +35,7 @@ src/
 ### Convenções
 
 - **Conteúdo separado da apresentação**: textos ficam em `src/data` e `src/config`; componentes só renderizam.
-- **Tokens centralizados**: cores sempre via `var(--px-*)`; nunca hex solto em componente (exceto paleta da pixel art).
+- **Tokens centralizados**: cores sempre via variáveis de `tokens.css`; sem hex solto em componente.
 - **Estilos com escopo**: cada componente tem seu `<style>`; só o que é compartilhado vai em `global.css`.
-- **Cores de destaque** (`accent | pink | orange | sky`) são passadas por `--c` e convertidas com `accentVar()`.
+- **Laranja com texto escuro**: texto branco sobre o laranja não tem contraste suficiente.
 - Nova seção: crie em `components/sections/`, dados em `data/`, tipo em `types/` e adicione em `pages/index.astro`.

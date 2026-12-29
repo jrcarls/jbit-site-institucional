@@ -6,7 +6,6 @@ import type { SiteConfig } from '../types';
  */
 export const site: SiteConfig = {
   name: 'Jbit',
-  logo: { first: 'J', second: 'bit' },
   title: 'Jbit | Software house: sites, sistemas e apps sob medida',
   description:
     'A Jbit é uma software house que cria sites, sistemas web, aplicativos e automações com IA sob medida. Valor fechado e evolução toda semana.',

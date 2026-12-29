@@ -1,28 +1,31 @@
 ---
 import { site } from '../../config/site';
-import PixelMark from '../illustrations/PixelMark.astro';
+
+/**
+ * Logo: "jbit" com os pingos do j e do i quadrados (o "bit").
+ * As letras usam a cor do texto em volta; `dot` define a cor dos pingos.
+ */
+type Props = { height?: number; dot?: string };
+const { height = 48, dot = 'var(--orange)' } = Astro.props;
 ---
 
 <a class="logo" href="/" aria-label={site.name}>
-  <PixelMark size={36} />
-  <span><span class="logo__a">{site.logo.first}</span><span class="logo__b">{site.logo.second}</span></span>
+  <svg viewBox="0 8 148 98" height={height} aria-hidden="true" fill="none" stroke="currentColor" stroke-width="14">
+    <path d="M20 36V84Q20 98 6 98"></path>
+    <path d="M46 10V73H61M46 43H61"></path>
+    <circle cx="61" cy="58" r="15"></circle>
+    <path d="M101 36V80"></path>
+    <path d="M128 20V66Q128 73 135 73H146M114 43H146"></path>
+    <path d="M13 14h14v14h-14zM94 14h14v14h-14z" style={`fill:${dot}`} stroke="none"></path>
+  </svg>
 </a>
 
 <style>
   .logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font: 600 28px/1 var(--px-font-pixel);
-    letter-spacing: 0.5px;
-    text-decoration: none;
-    text-shadow: 2px 2px 0 var(--px-shadow);
-    white-space: nowrap;
+    display: block;
+    flex: none;
   }
-  .logo__a {
-    color: var(--px-logo-a);
-  }
-  .logo__b {
-    color: var(--px-logo-b);
+  svg {
+    display: block;
   }
 </style>

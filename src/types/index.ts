@@ -1,6 +1,3 @@
-/** Cores de destaque disponíveis no design system. */
-export type AccentColor = 'accent' | 'pink' | 'orange' | 'sky';
-
 export interface NavLink {
   label: string;
   href: string;
@@ -13,8 +10,6 @@ export interface SocialLink {
 
 export interface SiteConfig {
   name: string;
-  /** Logo em duas partes para o efeito bicolor (ex.: "J" + "bit"). */
-  logo: { first: string; second: string };
   title: string;
   description: string;
   url: string;
@@ -44,24 +39,39 @@ export interface SiteConfig {
 export interface Stat {
   value: string;
   label: string;
-  color: AccentColor;
 }
 
 export interface Service {
-  tag: string;
   title: string;
   description: string;
   items: string[];
 }
 
-export interface Highlight {
+/** Empresa atendida, exibida na seção de clientes. */
+export interface Client {
+  name: string;
+  /** Imagem em public/, ex.: '/clientes/nome.svg'. Sem ela, aparece o nome. */
+  logo?: string;
+}
+
+/** Projeto real exibido na seção Projetos. */
+export interface Project {
   title: string;
-  description: string;
-  color: AccentColor;
+  /** Ex.: 'Sistema web' ou 'Aplicativo'. */
+  tag: string;
+  /** Nome ou descrição do cliente, ex.: 'Clínica odontológica em SP'. */
+  client?: string;
+  problem: string;
+  result: string;
+  /** Imagem em public/, ex.: '/projetos/clinica.png' (proporção 16:10). */
+  image?: { src: string; alt: string };
+  /** Endereço público do projeto. */
+  url?: string;
+  /** Depoimento real, publicado com autorização do cliente. */
+  testimonial?: { quote: string; author: string };
 }
 
 export interface ProcessStep {
-  label: string;
   title: string;
   description: string;
 }
@@ -69,16 +79,4 @@ export interface ProcessStep {
 export interface FaqItem {
   question: string;
   answer: string;
-}
-
-export interface TerminalLine {
-  /** `command` = linha digitada ($), `ok` = concluído (✓), `info` = observação (→). */
-  kind: 'command' | 'ok' | 'info';
-  text: string;
-  color?: AccentColor;
-}
-
-export interface AboutFact {
-  label: string;
-  value: string;
 }

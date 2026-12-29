@@ -1,0 +1,73 @@
+---
+/**
+ * Círculo, quadrado e triângulo sobrepostos no topo da página. O movimento
+ * (GSAP) fica em scripts/heroShapes.ts; sem JS ou com "reduzir movimento",
+ * as formas aparecem montadas e paradas.
+ *
+ * Cada forma é desenhada em volta do próprio centro (0,0). A ordem define
+ * quem fica na frente: a última cobre as outras.
+ */
+const shapes = [
+  { name: 'square', x: 392, y: 300, color: 'var(--ink)', d: 'M-150-150h300v300h-300z' },
+  { name: 'circle', x: 232, y: 210, color: 'var(--white)', d: 'M-175 0a175 175 0 1 0 350 0a175 175 0 1 0-350 0z' },
+  { name: 'triangle', x: 262, y: 460, color: 'var(--violet)', d: 'M0-208L180 104H-180z' },
+];
+---
+
+<svg class="shapes" viewBox="57 35 478 529" aria-hidden="true" data-hero-shapes>
+  {
+    shapes.map((s) => (
+      <g transform={`translate(${s.x} ${s.y})`} data-shape={s.name}>
+        <g data-push>
+          <g data-scroll>
+            <path d={s.d} style={`fill:${s.color}`} data-turn />
+          </g>
+        </g>
+      </g>
+    ))
+  }
+</svg>
+
+{/* Esconde as formas antes da primeira pintura, para a entrada não "piscar". */}
+<script is:inline>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    document.querySelector('[data-hero-shapes]').classList.add('is-pending');
+</script>
+<script>
+  import { initHeroShapes } from '../../scripts/heroShapes';
+  initHeroShapes();
+</script>
+
+<style>
+  .shapes {
+    display: block;
+    /* Avança sobre a margem direita da página, para as formas ficarem maiores. */
+    width: calc(100% + var(--gutter));
+    max-width: 660px;
+    height: auto;
+    margin: -40px calc(-1 * var(--gutter)) -40px auto;
+    overflow: visible;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Empilhado abaixo do texto: mantém distância dos botões. */
+  @media (max-width: 907px) {
+    .shapes {
+      margin-top: 0;
+    }
+  }
+  path {
+    cursor: pointer;
+  }
+  /* Se o script não carregar, as formas aparecem sozinhas depois de 3 s. */
+  .shapes.is-pending {
+    animation: hold 3s step-end;
+  }
+  @keyframes hold {
+    from {
+      visibility: hidden;
+    }
+    to {
+      visibility: visible;
+    }
+  }
+</style>

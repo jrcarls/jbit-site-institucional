@@ -10,11 +10,7 @@ const { variant = 'default', href, class: className, ...rest } = Astro.props;
 const Tag = href ? 'a' : 'button';
 ---
 
-<Tag
-  href={href}
-  class:list={['px-frame', 'btn', { 'btn--primary': variant === 'primary' }, className]}
-  {...rest}
->
+<Tag href={href} class:list={['btn', { 'btn--primary': variant === 'primary' }, className]} {...rest}>
   <slot />
 </Tag>
 
@@ -23,38 +19,29 @@ const Tag = href ? 'a' : 'button';
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 10px 18px;
-    background: var(--px-surface);
-    color: var(--px-text);
-    font: 600 17px/1.2 var(--px-font-pixel);
+    min-height: 52px;
+    padding: 0 26px;
+    border: 2px solid currentColor;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: 700 17px/1.2 var(--font);
     text-decoration: none;
     cursor: pointer;
-    transition: transform 120ms steps(2);
+    transition: background-color 120ms, color 120ms;
   }
+  .btn:hover,
   .btn--primary {
-    --o: var(--px-lime-dark);
-    --s: var(--px-lime-darker);
-    --hl: rgba(255, 255, 255, 0.6);
-    --sh: rgba(60, 90, 10, 0.35);
-    background: var(--px-lime);
-    color: var(--px-ink);
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--white);
   }
-  .btn:hover {
-    transform: translateY(calc(-1 * var(--px-unit)));
+  .btn--primary:hover {
+    background: var(--white);
+    color: var(--ink);
   }
-  .btn:active {
-    transform: translateY(var(--px-unit));
-    --s: transparent;
-  }
-  .btn:not(.btn--primary):hover {
-    --o: var(--px-brand);
-  }
-  @media (max-width: 560px) {
-    .btn {
-      font-size: 15px;
-      padding: 10px 12px;
-    }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
   }
 </style>

@@ -1,90 +1,57 @@
 /*
  * Design tokens: fonte única de cores, fontes e medidas.
- * Dark-first; tema claro pelo sistema (prefers-color-scheme) ou forçado com
+ * Tema claro ou escuro pelo sistema (prefers-color-scheme) ou forçado com
  * data-theme="light" | "dark" no <html> (ver ThemeToggle).
  */
 :root {
-  --px-bg: #181621;
-  --px-surface: #211735;
-  --px-text: #f7f8f4;
-  --px-muted: #bdb2ce;
-  --px-border: #53436b;
-  --px-soft: #332346;
-  --px-accent: #c8ff32;
-  --px-pink: #ff5cad;
-  --px-orange: #ff814a;
-  --px-sky: #6fd3ff;
-  --px-success: #303d25;
-  --px-shadow: #100c18;
-  --px-card-top: #261b3d;
-  --px-dot: #2a2238;
-  --px-grad: #1d1828;
-  --px-title-shadow: 3px 3px 0 var(--px-shadow), 5px 5px 0 var(--px-orange-dark);
-  /* Cor da marca (detalhes de identidade: faixas, hover, logo) */
-  --px-brand: var(--px-orange);
-  /* Cores do logo (seguem o tema) */
-  --px-logo-a: var(--px-accent);
-  --px-logo-b: var(--px-brand);
+  /* Marca (não mudam com o tema) */
+  --orange: #ff5b1f;
+  --ink: #1e1033;
+  --lilac: #d9ccff;
+  --white: #fff;
+  --violet: #7a5ae0;
 
-  /* Fixas (não mudam com o tema) */
-  --px-ink: #211735;
-  --px-lime: #c8ff32;
-  --px-lime-dark: #5e7f1e;
-  --px-lime-darker: #3f5515;
-  --px-orange-dark: #a84a1f;
+  /* Papéis (mudam com o tema) */
+  --bg: var(--white);
+  --band: var(--lilac);
+  --deep: var(--ink);
+  --text: var(--ink);
+  --muted: #5a4d70;
+  --line: var(--ink);
+  --bit-off: #3b2a57;
+  --focus: #7a5ae0;
 
   /* Medidas */
-  --px-unit: 2px;
-  --px-wrap: 1120px;
-  --px-gutter: 20px;
-  --px-section: 64px;
+  --wrap: 1216px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --section: clamp(56px, 7vw, 104px);
 
   /* Tipografia */
-  --px-font-pixel: 'Pixelify Sans', 'Courier New', monospace;
-  --px-font-body: Verdana, Arial, sans-serif;
-  --px-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font: 'Schibsted Grotesk', Arial, sans-serif;
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark']) {
-    --px-bg: #f7f8f4;
-    --px-surface: #fff;
-    --px-text: #211735;
-    --px-muted: #5e5370;
-    --px-border: #c6b8d7;
-    --px-soft: #eee7f6;
-    --px-accent: #3f6212;
-    --px-success: #e4f5be;
-    --px-shadow: #21173540;
-    --px-card-top: #f6f0fb;
-    --px-dot: #e6def0;
-    --px-grad: #f7f8f4;
-    --px-sky: #155e86;
-    --px-orange: #a3420f;
-    --px-pink: #a3245f;
-    --px-title-shadow: 2px 2px 0 #dccfea;
-    color-scheme: light;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #170c28;
+    --band: #2e1e4c;
+    --deep: #0f0719;
+    --text: #f6f2ff;
+    --muted: #b9afcb;
+    --line: #5b4a7d;
+    --focus: #b9a3ff;
+    color-scheme: dark;
   }
 }
 
-:root[data-theme='light'] {
-  --px-bg: #f7f8f4;
-  --px-surface: #fff;
-  --px-text: #211735;
-  --px-muted: #5e5370;
-  --px-border: #c6b8d7;
-  --px-soft: #eee7f6;
-  --px-accent: #3f6212;
-  --px-success: #e4f5be;
-  --px-shadow: #21173540;
-  --px-card-top: #f6f0fb;
-  --px-dot: #e6def0;
-  --px-grad: #f7f8f4;
-  --px-sky: #155e86;
-  --px-orange: #a3420f;
-  --px-pink: #a3245f;
-  --px-title-shadow: 2px 2px 0 #dccfea;
-  color-scheme: light;
+:root[data-theme='dark'] {
+  --bg: #170c28;
+  --band: #2e1e4c;
+  --deep: #0f0719;
+  --text: #f6f2ff;
+  --muted: #b9afcb;
+  --line: #5b4a7d;
+  --focus: #b9a3ff;
+  color-scheme: dark;
 }

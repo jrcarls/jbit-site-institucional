@@ -11,14 +11,7 @@ const read = (): Theme | null => {
 };
 
 const apply = (theme: Theme): void => {
-  const root = document.documentElement;
-  root.dataset.theme = theme;
-
-  // Barra do navegador (celular) na mesma cor do fundo da página.
-  const bg = getComputedStyle(root).getPropertyValue('--px-bg').trim();
-  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
-    meta.content = bg;
-  });
+  document.documentElement.dataset.theme = theme;
 };
 
 export function initThemeToggle(): void {

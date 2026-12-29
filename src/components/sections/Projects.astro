@@ -1,0 +1,95 @@
+---
+import { projects } from '../../data/projects';
+import Heading from '../ui/Heading.astro';
+---
+
+{
+  projects.length > 0 && (
+    <section class="projects" id="projetos">
+      <div class="wrap">
+        <Heading>Projetos entregues</Heading>
+        <ul class="split">
+          {projects.map((p) => (
+            <li>
+              {p.image && (
+                <img src={p.image.src} alt={p.image.alt} width="640" height="400" loading="lazy" />
+              )}
+              <h3>{p.title}</h3>
+              <p class="meta">{[p.tag, p.client].filter(Boolean).join(', ')}</p>
+              <p>
+                <strong>Problema:</strong> {p.problem}
+              </p>
+              <p>
+                <strong>Resultado:</strong> {p.result}
+              </p>
+              {p.testimonial && (
+                <figure>
+                  <blockquote>“{p.testimonial.quote}”</blockquote>
+                  <figcaption>{p.testimonial.author}</figcaption>
+                </figure>
+              )}
+              {p.url && (
+                <a href={p.url} target="_blank" rel="noopener noreferrer" aria-label={`Ver projeto: ${p.title}`}>
+                  Ver projeto
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .projects {
+    padding-bottom: var(--section);
+  }
+  ul {
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    margin-bottom: 20px;
+    background: var(--band);
+  }
+  h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  p {
+    margin: 8px 0 0;
+  }
+  .meta,
+  figcaption {
+    font-size: 16px;
+    color: var(--muted);
+  }
+  figure {
+    margin: 20px 0 0;
+    padding: 20px;
+    background: var(--band);
+  }
+  figure figcaption {
+    margin-top: 8px;
+    color: inherit;
+  }
+  blockquote {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 500;
+  }
+  a {
+    display: inline-block;
+    margin-top: 14px;
+    font-weight: 700;
+  }
+</style>

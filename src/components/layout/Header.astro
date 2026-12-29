@@ -1,46 +1,144 @@
 ---
 import { site } from '../../config/site';
+import { projects } from '../../data/projects';
 import Logo from '../ui/Logo.astro';
 import Button from '../ui/Button.astro';
 import ThemeToggle from '../ui/ThemeToggle.astro';
+
+// "Projetos" entra no menu só quando houver projetos cadastrados.
+const links = site.nav.flatMap((link) =>
+  link.href === '#servicos' && projects.length > 0
+    ? [link, { label: 'Projetos', href: '#projetos' }]
+    : [link],
+);
 ---
 
-<div class="wrap">
-  <header class="nav">
-    <Logo />
+<header class="band-orange">
+  <div class="wrap nav">
+    <Logo dot="var(--white)" />
     <nav class="nav__links" aria-label="Principal">
-      {site.nav.map((link) => <a class="nav__link" href={link.href}>{link.label}</a>)}
+      {links.map((link) => <a class="nav__link" href={link.href}>{link.label}</a>)}
       <ThemeToggle />
-      <Button href="#orcamento">Contato</Button>
+      <Button href="#orcamento" class="nav__cta">Contato</Button>
+      <details class="menu" data-menu>
+        <summary aria-label="Menu">
+          <span class="menu__icon" aria-hidden="true"></span>
+        </summary>
+        <ul class="menu__list">
+          {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+          <li><a href="#orcamento">Contato</a></li>
+        </ul>
+      </details>
     </nav>
-  </header>
-</div>
+  </div>
+</header>
+
+<script>
+  // O menu abre sem JS; aqui só fechamos ao escolher um link, clicar fora ou apertar Esc.
+  document.querySelectorAll<HTMLDetailsElement>('[data-menu]').forEach((menu) => {
+    document.addEventListener('click', (event) => {
+      const target = event.target as Element;
+      if (!menu.contains(target) || target.closest('a')) menu.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    });
+  });
+</script>
 
 <style>
   .nav {
+    position: relative;
+    z-index: 10;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding-block: 18px;
+    gap: 12px 32px;
+    padding-block: 20px;
   }
   .nav__links {
     display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
     align-items: center;
-    font: 600 16px var(--px-font-pixel);
+    gap: 28px;
+    font-size: 16px;
+    font-weight: 500;
   }
   .nav__link {
-    color: var(--px-muted);
     text-decoration: none;
   }
   .nav__link:hover {
-    color: var(--px-text);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
   }
-  @media (max-width: 760px) {
+  .nav :global(.nav__cta) {
+    min-height: 44px;
+    padding-inline: 18px;
+    font-size: 16px;
+  }
+  .menu {
+    display: none;
+  }
+  summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: var(--ink);
+    color: var(--white);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu__icon {
+    width: 20px;
+    height: 2px;
+    background: currentColor;
+    box-shadow:
+      0 -6px 0 currentColor,
+      0 6px 0 currentColor;
+  }
+  .menu[open] .menu__icon {
+    color: var(--orange);
+  }
+  .menu__list {
+    position: absolute;
+    top: 100%;
+    inset-inline: var(--gutter);
+    margin: 0;
+    padding: 8px 0;
+    background: var(--ink);
+    color: var(--white);
+    list-style: none;
+  }
+  .menu__list a {
+    --focus: var(--lilac);
+    display: block;
+    padding: 13px 20px;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .menu__list a:hover {
+    color: var(--lilac);
+  }
+  @media (max-width: 860px) {
+    .nav__links {
+      gap: 10px;
+    }
+    .menu {
+      display: block;
+    }
     .nav__link {
+      display: none;
+    }
+  }
+  @media (max-width: 359px) {
+    .nav :global(.nav__cta) {
       display: none;
     }
   }

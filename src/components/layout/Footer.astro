@@ -1,6 +1,7 @@
 ---
 import { site } from '../../config/site';
 import { realSocialLinks } from '../../utils/social';
+import Logo from '../ui/Logo.astro';
 
 const year = new Date().getFullYear();
 const { legal } = site;
@@ -8,11 +9,12 @@ const social = realSocialLinks(site.social);
 const location = [legal.city, legal.region].filter(Boolean).join(', ');
 ---
 
-<footer class="footer">
+<footer class="footer band-deep">
   <div class="wrap footer__grid">
+    <Logo height={44} />
     <div>
       <p>© {year} {site.name}. Todos os direitos reservados.</p>
-      <p class="legal">
+      <p>
         {[legal.company, legal.cnpj && `CNPJ ${legal.cnpj}`, location].filter(Boolean).join(' · ')}
       </p>
     </div>
@@ -34,37 +36,28 @@ const location = [legal.city, legal.region].filter(Boolean).join(', ');
 
 <style>
   .footer {
-    padding-block: 28px 40px;
-    border-top: var(--px-unit) solid var(--px-border);
-    font-size: 12px;
-    color: var(--px-muted);
+    padding-block: 44px;
+    font-size: 14px;
   }
   .footer__grid {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 24px;
   }
   p {
-    margin: 6px 0;
-    max-width: 90ch;
-  }
-  .legal {
-    opacity: 0.55;
-    font-size: 11px;
+    margin: 4px 0;
+    color: var(--lilac);
   }
   .social {
     display: flex;
-    gap: 18px;
-    list-style: none;
-    margin: 6px 0 0;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 0;
     padding: 0;
-    font: 600 15px var(--px-font-pixel);
-  }
-  a {
-    color: var(--px-muted);
-  }
-  a:hover {
-    color: var(--px-text);
+    list-style: none;
+    font-size: 16px;
+    font-weight: 700;
   }
 </style>

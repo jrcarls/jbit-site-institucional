@@ -1,52 +1,30 @@
 ---
-/**
- * Título pixelado com sombra dupla. Use <em> no conteúdo para destacar
- * palavras; adicione class="pink" ou "orange" no <em> para variar a cor.
- */
+/** Título de seção (h2) ou da página (h1). */
 type Props = {
-  level?: 1 | 2 | 3;
-  size?: 'xl' | 'lg' | 'md';
+  level?: 1 | 2;
   class?: string;
 };
 
-const { level = 2, size = level === 1 ? 'xl' : level === 2 ? 'lg' : 'md', class: className } =
-  Astro.props;
+const { level = 2, class: className } = Astro.props;
 const Tag = `h${level}` as const;
 ---
 
-<Tag class:list={['title', `title--${size}`, className]}><slot /></Tag>
+<Tag class:list={['title', `title--${level}`, className]}><slot /></Tag>
 
 <style>
   .title {
     margin: 0;
-    font-weight: 600;
-    font-family: var(--px-font-pixel);
-    line-height: 1.08;
-    text-shadow: var(--px-title-shadow);
+    font-weight: 800;
     text-wrap: balance;
   }
-  .title--xl {
-    font-size: clamp(32px, 5vw, 60px);
+  .title--1 {
+    font-size: clamp(42px, 5.4vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
   }
-  .title--lg {
-    font-size: clamp(26px, 3.4vw, 42px);
-    margin-bottom: 12px;
-  }
-  .title--md {
-    font-size: clamp(22px, 2.4vw, 28px);
-    margin-bottom: 22px;
-  }
-  .title :global(em) {
-    font-style: normal;
-    color: var(--px-accent);
-  }
-  .title :global(em.pink) {
-    color: var(--px-pink);
-  }
-  .title :global(em.orange) {
-    color: var(--px-orange);
-  }
-  .title :global(em.sky) {
-    color: var(--px-sky);
+  .title--2 {
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
   }
 </style>
