@@ -9,4 +9,9 @@ import type { Client } from '../types';
  *
  * { name: 'Nome da empresa', logo: '/clientes/nome-da-empresa.svg' },
  */
-export const clients: Client[] = [];
+export const clients: Client[] = [
+  { name: 'FG&B Advogados' },
+  { name: 'Confeitaria El Shamah' },
+  { name: 'Colmeia Club' },
+  { name: 'Dev Key Solutions' },
+];

@@ -104,7 +104,7 @@ const shapes = ['circle', 'square', 'triangle', 'hexagon'];
     stroke-width: 2.5;
   }
   .count {
-    margin-inline: 8px;
+    margin-inline: 2px;
     font-variant-numeric: tabular-nums;
   }
   .pause {
@@ -176,7 +176,7 @@ const shapes = ['circle', 'square', 'triangle', 'hexagon'];
   }
   .stage:global(.is-ready) .shape {
     grid-area: 1 / 1;
-    font-size: clamp(28px, 3.3vw, 44px);
+    font-size: clamp(min(7.2vw, 28px), 3.3vw, 44px);
   }
   .stage:global(.is-ready) .triangle {
     font-size: clamp(20px, 2.2vw, 30px);
